@@ -1,0 +1,12 @@
+{
+  "project": "OCEAN-ONEUI85",
+  "device": "ocean",
+  "model": "2303ERA42L",
+  "soc": "MediaTek MT6781 / Helio G96",
+  "stock_firmware": "OS3.0.4.0.WOGMIXM",
+  "android_version": 16,
+  "reported_kernel": "6.6.58-android15-8-g19e0e8cef6b-4k",
+  "install_target": "Fastboot",
+  "status": "research_only",
+  "note": "Values are based on previously supplied device information and have not been freshly measured in this session."
+}
