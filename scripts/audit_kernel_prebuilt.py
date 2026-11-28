@@ -60,12 +60,12 @@ def main():
             report["files"][name] = {"path": path, "error": str(exc)}
 
     kernel_strings = strings_by_name.get("kernel", "")
-    releases = sorted(set(re.findall(r"Linux version ([^\\s\\x00]+)", kernel_strings)))
+    releases = sorted(set(re.findall(r"Linux version ([^\s\x00]+)", kernel_strings)))
     report["kernel_release_strings"] = releases
 
     for name in ("fmradio_module", "wifi_module", "touch_module"):
         strings = strings_by_name.get(name, "")
-        vermagic = sorted(set(re.findall(r"vermagic=([^\\x00\\n]+)", strings)))
+        vermagic = sorted(set(re.findall(r"vermagic=([^\x00\n]+)", strings)))
         report["module_vermagic"][name] = vermagic
 
     release_match = any(TARGET_RELEASE in item and TARGET_LOCALVERSION in item for item in releases)
@@ -82,7 +82,7 @@ def main():
 
     Path("reports").mkdir(exist_ok=True)
     Path("reports/kernel-prebuilt-audit.json").write_text(
-        json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(report, indent=2))
 
