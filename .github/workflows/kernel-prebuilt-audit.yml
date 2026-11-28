@@ -1,0 +1,35 @@
+name: Ocean kernel prebuilt audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/audit_kernel_prebuilt.py"
+      - ".github/workflows/kernel-prebuilt-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Inspect kernel and module release metadata
+        run: python scripts/audit_kernel_prebuilt.py
+
+      - name: Upload kernel audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-kernel-prebuilt-audit
+          path: reports/kernel-prebuilt-audit.json
+          if-no-files-found: error
+          retention-days: 14
