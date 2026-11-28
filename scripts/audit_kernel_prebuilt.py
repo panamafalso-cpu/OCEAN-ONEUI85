@@ -22,18 +22,18 @@ def fetch(path):
         return response.read()
 
 def printable_strings(data):
-    # Kernel images may be gzip-compressed; scan both original and decompressed bytes.
     chunks = [data]
-    if data[:2] == b"\\x1f\\x8b":
+    if data[:2] == bytes([0x1f, 0x8b]):
         try:
             import gzip
             chunks.append(gzip.decompress(data))
         except Exception:
             pass
+    pattern = b"[" + bytes([0x20]) + b"-" + bytes([0x7e]) + b"]{6,}"
     found = []
     for chunk in chunks:
-        found.extend(re.findall(rb"[\\x20-\\x7e]{6,}", chunk))
-    return b"\\n".join(found).decode("ascii", errors="ignore")
+        found.extend(re.findall(pattern, chunk))
+    return bytes([10]).join(found).decode("ascii", errors="ignore")
 
 def main():
     report = {
@@ -50,8 +50,7 @@ def main():
     for name, path in FILES.items():
         try:
             data = fetch(path)
-            strings = printable_strings(data)
-            strings_by_name[name] = strings
+            strings_by_name[name] = printable_strings(data)
             report["files"][name] = {
                 "path": path,
                 "size_bytes": len(data),
