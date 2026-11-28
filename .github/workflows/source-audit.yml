@@ -1,0 +1,35 @@
+name: Ocean source audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/audit_sources.py"
+      - ".github/workflows/source-audit.yml"
+      - "project/device-baseline.json"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit public source repositories
+        run: python scripts/audit_sources.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-source-audit
+          path: reports/source-audit.json
+          if-no-files-found: error
+          retention-days: 14
