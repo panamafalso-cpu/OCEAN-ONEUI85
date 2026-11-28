@@ -13,7 +13,17 @@ Date: 2026-11-28
 - Samsung community firmware reports identify One UI 8.5 / Android 16 builds for SM-A075M, including:
   - `A075MUBS6CZF6` (June 2026, Android 16 / One UI 8.5)
   - `A075MUBS7CZH1` (August 2026, Android 16 / One UI 8.5)
-- The user's earlier reported A07 build is `A075MUBS7CZI1_OWB7CZI1`; this is a user-reported installed build, not independently verified by this audit as an extractable firmware package.
+- Samsung's official device update page lists `A075MUBS7CZI1` for SM-A075M on Android 16 (September 2026, security patch 2026-08-05). This exactly matches the AP build previously reported by the user. The official update page also documents One UI 8.5 in the same firmware history. A public firmware catalog lists the Colombian COO package as `A075MUBS7CZI1` with CSC `A075MOWB7CZI1`; this catalog is secondary evidence, not Samsung's download service.
+
+## Exact reference build
+
+- Model: `SM-A075M`
+- AP/PDA: `A075MUBS7CZI1`
+- Android: 16
+- One UI: 8.5 (confirmed by the firmware history for this model)
+- Security patch: 2026-08-05
+- Samsung update history: `https://doc.samsungmobile.com/SM-A075M/035602250930/eng.html`
+- The exact regional CSC package must be selected only after checking the model's active CSC. No firmware package has been downloaded in this audit.
 
 ## Hardware comparison
 
@@ -49,7 +59,7 @@ The A07 is a better first reference than a flagship donor because it is a low/mi
 
 ## Required next evidence
 
-1. Obtain an official or otherwise lawfully sourced full firmware package for the exact SM-A075M regional variant/build. Do not commit proprietary firmware to this public repository.
+1. Obtain the official full firmware package for `SM-A075M` / `A075MUBS7CZI1` and the correct regional CSC (the user's reported suffix indicates `OWB7`; confirm CSC before selecting a package). Do not commit proprietary firmware to this public repository.
 2. Inventory firmware partitions and extract metadata only in a private CI workspace: AP/PDA build, Android release, CSC, security patch, partition sizes, filesystem types, and hashes.
 3. Inventory `system`, `system_ext`, `product`, `vendor`, `odm`, `vendor_boot` and `boot` contents separately.
 4. Identify Samsung framework packages and services that can run with a non-Samsung vendor stack; flag Knox, TEE, biometrics, camera, telephony and display dependencies.
