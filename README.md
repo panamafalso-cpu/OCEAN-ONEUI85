@@ -13,6 +13,8 @@ Research and compatibility project for the Xiaomi Redmi Note 12S (codename `ocea
 ## Status
 **Research only. No flashable ROM exists yet.** This repository audits public source repositories and records compatibility evidence. It does not modify a phone or download proprietary firmware.
 
+Latest technical findings: [Initial technical source audit](reports/initial-technical-audit.md).
+
 A genuine One UI port requires Samsung proprietary framework, applications and services from a legally obtained compatible Samsung firmware, plus substantial adaptation to the Xiaomi vendor stack. Xiaomi firmware alone does not contain One UI. A themed/AOSP build must not be represented as a genuine One UI port.
 
 ## Safety
