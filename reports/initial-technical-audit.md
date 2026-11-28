@@ -79,3 +79,26 @@ The next technical gate is to locate and verify the exact 6.6.58 kernel/prebuilt
 - No flashing, partition writes, boot/vbmeta modification, or userdata changes.
 - No proprietary Samsung firmware or Xiaomi blobs are copied into this repository.
 - No installable ROM or boot image has been produced.
+
+
+## 2026-11-28 kernel 6.6 prebuilt audit result
+
+GitHub Actions run: [Ocean kernel prebuilt audit](https://github.com/panamafalso-cpu/OCEAN-ONEUI85/actions/runs/46202080214) — completed successfully.
+
+The public `kernel_6.6` prebuilt contains the embedded kernel release:
+
+```
+6.6.58-android15-8-g19e0e8cef6b2-4k
+```
+
+The FM radio, Wi-Fi and Xiaomi touch modules all report the same module vermagic:
+
+```
+6.6.58-android15-8-g19e0e8cef6b2-4k SMP preempt mod_unload modversions aarch64
+```
+
+This is a strong version-level match to the user's reported 6.6.58 Android 15 kernel. However, the user history contains both `...g19e0e8cef6b-4k` and `...g19e0e8cef6b2-4k` spellings. The candidate matches the latter exactly; the former differs by the additional `2`. The CI check used a prefix substring and therefore did not resolve that ambiguity by itself.
+
+The audit also calculated SHA-256 hashes for the kernel and selected modules. Matching release strings and vermagic do not prove identical kernel configuration, build fingerprint, DTB/DTBO compatibility, vendor firmware pairing, or runtime ABI. No binary was flashed or installed.
+
+Artifact: `ocean-kernel-prebuilt-audit` (GitHub Actions run 46202080214; retained until 2026-12-12).
