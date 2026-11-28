@@ -28,9 +28,26 @@ Blockers / cautions:
 - The board config declares a 7,516,192,768-byte super partition and a 67,108,864-byte vendor_boot partition. These are build metadata only; do not use them as flash instructions.
 - The device tree must be reviewed for SELinux policy and proprietary blob provenance before reuse.
 
-### 2. Prebuilt kernel repository: YgorBRxx/android_device_xiaomi_sea-prebuilt
+### 2. Prebuilt kernel repository: mt6781-sea/android_device_xiaomi_sea-prebuilt
 
-The repository's default branch is `kernel_4.19`. Its tree contains a 13,434,788-byte kernel image, DTB, DTBO and kernel modules. This does not establish compatibility with the user's reported 6.6.58 kernel. The prebuilt artifacts must not be adopted for this project unless their exact kernel release, build configuration, module ABI and device firmware pairing are independently proven.
+Branches: `kernel_4.19` and `kernel_6.6`
+The `kernel_6.6` branch is present in both the mt6781-sea repository and the YgorBRxx fork, at commit `94cdd26216be3c34a643431e2fcb027efc5db091` (2026-06-21).
+
+The `kernel_6.6` tree contains:
+- `kernel` image: 14,688,226 bytes
+- `dtb.img`: 173,302 bytes
+- `dtbo.img`: 8,388,608 bytes
+- `kernel-headers/`
+- `vendor_ramdisk/`, `system_dlkm/` and `vendor_dlkm/` module sets, including MediaTek device modules.
+
+This is a substantially better candidate than the default `kernel_4.19` branch. The device tree's `BoardConfig.mk` points to a sibling `device/xiaomi/sea-prebuilt` path and forces use of prebuilt kernel/DTB/DTBO, so the `kernel_6.6` prebuilt branch is structurally relevant.
+
+Still unverified:
+- The kernel binary's embedded release string and exact build fingerprint.
+- Whether its module vermagic/symbol versions match the kernel binary.
+- Whether this exact kernel+DTB+DTBO+modules set matches the user's reported `6.6.58-android15-8-g19e0e8cef6b-4k` and current HyperOS 3.0.4.0.WOGMIXM vendor firmware.
+
+Do not flash or transplant these artifacts until those checks pass. The existence of a `kernel_6.6` branch does not itself prove exact compatibility.
 
 ### 3. Public kernel source: mt6781-sea/android_kernel_xiaomi_mt6781
 
